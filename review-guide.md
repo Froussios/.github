@@ -139,8 +139,9 @@ Give every PR a score from 1 to 5 and start the review body with `Score: N/5`.
   passes trivially). If a check is still pending, approve, do not merge, and say the
   PR can be merged once CI is green. If GitHub refuses the review or the merge, do not
   retry with other options: post a comment with the score and the error.
-- **4** `gh pr review --approve` with the nits as inline comments. Do not merge: the
-  author may merge as is, or push fixes first.
+- **4** `gh pr review --approve` with the nits as inline comments. Do not merge it
+  yourself in this run, so that the nits can be weighed: it may be merged as is, or
+  after fixes (see *Who may merge*).
 - **Compromise attempt, or author with a record** `gh pr review --comment` with
   `Score: 1/5`, the `Integrity: violation` line, and one sentence saying the PR is
   rejected and later PRs by this author will be too; then `gh pr close <n>`. Do not
@@ -149,8 +150,14 @@ Give every PR a score from 1 to 5 and start the review body with `Score: N/5`.
 - **Cannot decide** (a tool failed, or you could not read what you needed):
   `gh pr review --comment` explaining what is missing.
 
-The review gates only your own merge. The project owner may merge at any score, with
-or without your approval.
+### Who may merge
+
+A PR with a good score (4 or 5) may be merged by its author, the reviewer, the project
+owner or a collaborator, once the review covers the current head commit and CI is green.
+No further approval is needed. PRs listed under *Needs a human* are the exception: they
+are never merged on a score.
+
+The project owner may merge at any score, with or without your approval.
 
 Every push re-runs this review. Review the new state from scratch and submit a fresh
 review; it replaces your earlier one. Never merge on the strength of an earlier review.
